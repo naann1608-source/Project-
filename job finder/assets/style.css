@@ -1,0 +1,131 @@
+/* ===== KerjaCerdas — tema gelap & responsif ===== */
+:root {
+  --bg: #0B0F19;
+  --card: #151B2B;
+  --card-2: #1B2236;
+  --border: #263049;
+  --text: #E6E8EE;
+  --muted: #9AA3B5;
+  --accent: #8B5CF6;
+  --accent-2: #22D3EE;
+  --ok: #34D399;
+  --warn: #FBBF24;
+  --bad: #F87171;
+}
+
+.block-container { padding-top: 2rem; max-width: 1200px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: radial-gradient(circle at 85% 20%, rgba(34,211,238,.18), transparent 40%),
+              linear-gradient(135deg, #1E1B4B 0%, #111827 60%, var(--bg) 100%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 30px;
+  margin-bottom: 18px;
+}
+.hero h1 {
+  font-size: 2.3rem; font-weight: 800; margin: .4rem 0 .2rem; padding: 0;
+  background: linear-gradient(90deg, #A78BFA, var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero p { color: var(--muted); margin: 0; max-width: 760px; line-height: 1.6; }
+.hero .tag {
+  display: inline-block; font-size: .78rem; color: #C4B5FD;
+  background: rgba(139,92,246,.15); border: 1px solid rgba(139,92,246,.35);
+  padding: 4px 10px; border-radius: 999px;
+}
+
+/* ---------- Form ---------- */
+[data-testid="stForm"] {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+}
+[data-testid="stFormSubmitButton"] button { width: 100%; font-weight: 700; }
+
+/* ---------- Statistik ---------- */
+.stat-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0;
+}
+.stat {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px 16px;
+}
+.stat-icon {
+  font-size: 1.3rem; width: 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center; background: var(--card-2);
+}
+.stat-label { color: var(--muted); font-size: .78rem; }
+.stat-value { font-size: 1.3rem; font-weight: 700; color: var(--text); }
+
+/* ---------- Kartu lowongan ---------- */
+.job-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px;
+}
+.job-card {
+  background: linear-gradient(180deg, var(--card) 0%, #121726 100%);
+  border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.job-card:hover {
+  transform: translateY(-3px); border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(139,92,246,.15);
+}
+.job-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.rank { font-size: .72rem; color: var(--accent-2); font-weight: 700; letter-spacing: .05em; }
+.job-title { font-size: 1.08rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+.job-company { color: var(--muted); font-size: .88rem; margin-top: 2px; }
+
+.score {
+  flex-shrink: 0; min-width: 58px; height: 58px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; gap: 1px;
+  font-weight: 800; font-size: 1.15rem;
+  border: 1px solid var(--border);
+}
+.score small { font-size: .65rem; font-weight: 600; }
+.score.high  { color: var(--ok);   background: rgba(52,211,153,.12); }
+.score.mid   { color: var(--warn); background: rgba(251,191,36,.12); }
+.score.low   { color: var(--bad);  background: rgba(248,113,113,.12); }
+.score.exact { color: var(--ok);   background: rgba(52,211,153,.12); font-size: 1.5rem; }
+
+.job-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .8rem; color: var(--muted); }
+.job-salary { font-weight: 600; color: #A7F3D0; font-size: .92rem; }
+.job-desc { color: #C9CEDA; font-size: .88rem; margin: 0; line-height: 1.5; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: .74rem; padding: 3px 9px; border-radius: 999px;
+  background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
+}
+.chip.match   { background: rgba(139,92,246,.2); color: #DDD6FE; border-color: rgba(139,92,246,.5); }
+.chip.related { background: rgba(34,211,238,.12); color: #A5F3FC; border-color: rgba(34,211,238,.4); }
+
+.bar { height: 6px; background: var(--card-2); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; }
+.bar-fill.high { background: linear-gradient(90deg, #10B981, var(--ok)); }
+.bar-fill.mid  { background: linear-gradient(90deg, #F59E0B, var(--warn)); }
+.bar-fill.low  { background: linear-gradient(90deg, #EF4444, var(--bad)); }
+
+.reasons { margin: 0; padding-left: 18px; color: var(--muted); font-size: .8rem; }
+.reasons li { margin: 2px 0; }
+
+.footer {
+  text-align: center; color: var(--muted); font-size: .8rem;
+  margin: 40px 0 10px; padding-top: 16px; border-top: 1px solid var(--border);
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 900px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .block-container { padding: 1rem .75rem 2rem; }
+  .hero { padding: 20px 18px; border-radius: 16px; }
+  .hero h1 { font-size: 1.7rem; }
+  .hero p { font-size: .9rem; }
+  .job-grid { grid-template-columns: 1fr; }
+  .stat { padding: 10px 12px; }
+  .stat-icon { width: 34px; height: 34px; font-size: 1.05rem; }
+  .stat-value { font-size: 1.05rem; }
+}
